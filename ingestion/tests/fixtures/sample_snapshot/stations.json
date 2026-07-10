@@ -1,0 +1,28 @@
+[
+  {
+    "Identyfikator stacji": 530,
+    "Kod stacji": "MzWarAlNiepo",
+    "Nazwa stacji": "Warszawa, Al. Niepodległości",
+    "WGS84 φ N": "52.202888",
+    "WGS84 λ E": "21.020347",
+    "Identyfikator miasta": 1721,
+    "Nazwa miasta": "Warszawa",
+    "Gmina": "Warszawa",
+    "Powiat": "Warszawa",
+    "Województwo": "MAZOWIECKIE",
+    "Ulica": "Al. Niepodległości 227/233"
+  },
+  {
+    "Identyfikator stacji": 550,
+    "Kod stacji": "MzWarWokalna",
+    "Nazwa stacji": "Warszawa, ul. Wokalna",
+    "WGS84 φ N": "52.235783",
+    "WGS84 λ E": "21.048666",
+    "Identyfikator miasta": 1721,
+    "Nazwa miasta": "Warszawa",
+    "Gmina": "Warszawa",
+    "Powiat": "Warszawa",
+    "Województwo": "MAZOWIECKIE",
+    "Ulica": "ul. Wokalna 1"
+  }
+]

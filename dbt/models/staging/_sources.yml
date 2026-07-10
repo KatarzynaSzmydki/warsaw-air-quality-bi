@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: stations
+      - name: sensors
+      - name: measurements
+      - name: aq_index

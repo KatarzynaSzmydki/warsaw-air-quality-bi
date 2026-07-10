@@ -1,0 +1,22 @@
+[project]
+name = "warsaw-aq-ingestion"
+version = "0.1.0"
+description = "Ingestion package for Warsaw air quality data from the GIOS public API"
+requires-python = ">=3.11"
+dependencies = [
+    "requests>=2.31",
+    "duckdb>=1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.5",
+]
+
+[tool.ruff]
+line-length = 100
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"

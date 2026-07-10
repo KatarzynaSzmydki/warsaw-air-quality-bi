@@ -1,0 +1,26 @@
+[
+  {
+    "Kod stanowiska": "MzWarAlNiepo-PM10-1g",
+    "Data": "2026-07-10 18:00:00",
+    "Wartość": null,
+    "Identyfikator stanowiska": 3584
+  },
+  {
+    "Kod stanowiska": "MzWarAlNiepo-PM10-1g",
+    "Data": "2026-07-10 17:00:00",
+    "Wartość": 24.5,
+    "Identyfikator stanowiska": 3584
+  },
+  {
+    "Kod stanowiska": "MzWarAlNiepo-PM2.5-1g",
+    "Data": "2026-07-10 17:00:00",
+    "Wartość": 18.2,
+    "Identyfikator stanowiska": 3585
+  },
+  {
+    "Kod stanowiska": "MzWarWokalna-NO2-1g",
+    "Data": "2026-07-10 17:00:00",
+    "Wartość": 12.1,
+    "Identyfikator stanowiska": 4001
+  }
+]
