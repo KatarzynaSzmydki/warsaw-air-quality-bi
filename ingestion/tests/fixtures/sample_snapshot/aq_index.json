@@ -1,0 +1,20 @@
+[
+  {
+    "Identyfikator stacji pomiarowej": 530,
+    "Data wykonania obliczeń indeksu": "2026-07-10 17:00:00",
+    "Wartość indeksu": 1,
+    "Nazwa kategorii indeksu": "Dobry",
+    "Status indeksu ogólnego dla stacji pomiarowej": true,
+    "Kod zanieczyszczenia krytycznego": null,
+    "station_id_requested": 530
+  },
+  {
+    "Identyfikator stacji pomiarowej": 550,
+    "Data wykonania obliczeń indeksu": "2026-07-10 17:00:00",
+    "Wartość indeksu": 2,
+    "Nazwa kategorii indeksu": "Umiarkowany",
+    "Status indeksu ogólnego dla stacji pomiarowej": true,
+    "Kod zanieczyszczenia krytycznego": "NO2",
+    "station_id_requested": 550
+  }
+]

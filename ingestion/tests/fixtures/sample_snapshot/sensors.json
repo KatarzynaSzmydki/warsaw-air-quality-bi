@@ -1,0 +1,26 @@
+[
+  {
+    "Identyfikator stanowiska": 3584,
+    "Identyfikator stacji": 530,
+    "Wskaźnik": "pył zawieszony PM10",
+    "Wskaźnik - wzór": "PM10",
+    "Wskaźnik - kod": "PM10",
+    "Id wskaźnika": 3
+  },
+  {
+    "Identyfikator stanowiska": 3585,
+    "Identyfikator stacji": 530,
+    "Wskaźnik": "pył zawieszony PM2.5",
+    "Wskaźnik - wzór": "PM2.5",
+    "Wskaźnik - kod": "PM2.5",
+    "Id wskaźnika": 69
+  },
+  {
+    "Identyfikator stanowiska": 4001,
+    "Identyfikator stacji": 550,
+    "Wskaźnik": "dwutlenek azotu",
+    "Wskaźnik - wzór": "NO2",
+    "Wskaźnik - kod": "NO2",
+    "Id wskaźnika": 6
+  }
+]
