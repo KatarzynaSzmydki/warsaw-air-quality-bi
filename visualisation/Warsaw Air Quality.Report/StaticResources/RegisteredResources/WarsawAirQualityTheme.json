@@ -1,0 +1,29 @@
+{
+  "name": "WarsawAirQualityTheme",
+  "dataColors": [
+    "#6C4BD8",
+    "#E85AAD",
+    "#34A853",
+    "#EA4335",
+    "#4285F4",
+    "#FBBC04",
+    "#00BFA6",
+    "#9AA0A6"
+  ],
+  "foreground": "#202124",
+  "foregroundNeutralSecondary": "#5F6368",
+  "foregroundNeutralTertiary": "#9AA0A6",
+  "background": "#FFFFFF",
+  "backgroundLight": "#F3F2F1",
+  "backgroundNeutral": "#E4E2EA",
+  "tableAccent": "#6C4BD8",
+  "good": "#34A853",
+  "neutral": "#FBBC04",
+  "bad": "#EA4335",
+  "maximum": "#6C4BD8",
+  "center": "#FBBC04",
+  "minimum": "#F3F2F1",
+  "null": "#9AA0A6",
+  "hyperlink": "#4285F4",
+  "visitedHyperlink": "#E85AAD"
+}

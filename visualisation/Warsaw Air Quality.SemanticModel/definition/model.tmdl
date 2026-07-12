@@ -1,0 +1,24 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pl-PL
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["warehouse   main   dim_stations","warehouse   main   fct_air_quality_latest","warehouse   main   fct_air_quality_history"]
+
+annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
+
+ref table 'warehouse   main   dim_stations'
+ref table 'warehouse   main   fct_air_quality_latest'
+ref table _Measures
+ref table Calendar
+ref table dim_parameters
+ref table dim_aq_category
+ref table 'warehouse   main   fct_air_quality_history'
+
+ref cultureInfo en-US
+

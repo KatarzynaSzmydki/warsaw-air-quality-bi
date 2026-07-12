@@ -1,0 +1,93 @@
+table 'warehouse   main   dim_stations'
+	lineageTag: d2e19bd5-7973-4057-af18-cc34bf12105f
+
+	column station_id
+		dataType: int64
+		formatString: 0
+		lineageTag: df785195-9832-496c-8bc9-86de83b7a676
+		summarizeBy: none
+		sourceColumn: station_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column station_code
+		dataType: string
+		lineageTag: b2ae68ac-07c3-44bd-86b1-e80db9185743
+		summarizeBy: none
+		sourceColumn: station_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column station_name
+		dataType: string
+		lineageTag: 797b40f9-8daf-423e-aea1-ffa058a2640a
+		summarizeBy: none
+		sourceColumn: station_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column latitude
+		dataType: double
+		lineageTag: cbc38e12-a08b-4f6c-88d4-663af11e9c21
+		summarizeBy: none
+		sourceColumn: latitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column longitude
+		dataType: double
+		lineageTag: 7e48df70-f0d7-40b3-8948-6899aa85257e
+		summarizeBy: none
+		sourceColumn: longitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column commune
+		dataType: string
+		lineageTag: ed19407f-b44f-4910-b1fa-53c92d06e851
+		summarizeBy: none
+		sourceColumn: commune
+
+		annotation SummarizationSetBy = Automatic
+
+	column district
+		dataType: string
+		lineageTag: 6e087fb3-0605-40e4-93c4-c548e7dc281c
+		summarizeBy: none
+		sourceColumn: district
+
+		annotation SummarizationSetBy = Automatic
+
+	column voivodeship
+		dataType: string
+		lineageTag: cbd0f0d9-fbfb-4eb7-8928-5ea534ede8fc
+		summarizeBy: none
+		sourceColumn: voivodeship
+
+		annotation SummarizationSetBy = Automatic
+
+	column street
+		dataType: string
+		lineageTag: ac980927-8d3f-4561-bc9c-696fa7277c92
+		summarizeBy: none
+		sourceColumn: street
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'warehouse   main   dim_stations' = m
+		mode: import
+		source =
+				let
+				    Source = DuckDB.Contents("C:\Users\kszmy\OneDrive\Dokumenty\Repo\warsaw-air-quality-bi\warehouse.duckdb", "localtoken", null, null, null, []),
+				    dim_stations_main_warehouse = Source{[Item="dim_stations",Schema="main",Catalog="warehouse"]}[Data]
+				in
+				    dim_stations_main_warehouse
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

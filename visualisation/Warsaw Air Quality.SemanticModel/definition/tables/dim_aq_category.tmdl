@@ -1,0 +1,18 @@
+table dim_aq_category
+	lineageTag: 96f07e35-a8e1-4a14-8ae6-55d914bedbea
+
+	column category
+		lineageTag: 50a0ebba-cfb5-4fa0-b053-2b0240ac8e52
+		isNameInferred
+		sourceColumn: [category]
+		sortByColumn: sort_order
+
+	column sort_order
+		lineageTag: ac6d5b37-1dea-429c-809f-dea2c3a04df6
+		isNameInferred
+		sourceColumn: [sort_order]
+
+	partition dim_aq_category = calculated
+		mode: import
+		source = DATATABLE("category", STRING, "sort_order", INTEGER, {{"Bardzo dobry", 1}, {"Dobry", 2}, {"Umiarkowany", 3}, {"Dostateczny", 4}, {"Zły", 5}, {"Bardzo zły", 6}})
+

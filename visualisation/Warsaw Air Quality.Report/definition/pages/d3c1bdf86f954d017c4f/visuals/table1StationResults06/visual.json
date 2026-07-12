@@ -1,0 +1,319 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "table1StationResults06",
+  "position": {
+    "x": 240,
+    "y": 470,
+    "z": 0,
+    "height": 230,
+    "width": 1020,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "warehouse   main   dim_stations"
+                    }
+                  },
+                  "Property": "station_name"
+                }
+              },
+              "queryRef": "warehouse   main   dim_stations.station_name",
+              "nativeQueryRef": "station_name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "warehouse   main   dim_stations"
+                    }
+                  },
+                  "Property": "district"
+                }
+              },
+              "queryRef": "warehouse   main   dim_stations.district",
+              "nativeQueryRef": "district"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "warehouse   main   fct_air_quality_latest"
+                    }
+                  },
+                  "Property": "param_name"
+                }
+              },
+              "queryRef": "warehouse   main   fct_air_quality_latest.param_name",
+              "nativeQueryRef": "param_name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "warehouse   main   fct_air_quality_latest"
+                    }
+                  },
+                  "Property": "value"
+                }
+              },
+              "queryRef": "warehouse   main   fct_air_quality_latest.value",
+              "nativeQueryRef": "value"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_parameters"
+                    }
+                  },
+                  "Property": "unit"
+                }
+              },
+              "queryRef": "dim_parameters.unit",
+              "nativeQueryRef": "unit"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "warehouse   main   fct_air_quality_latest"
+                    }
+                  },
+                  "Property": "station_aq_index_category"
+                }
+              },
+              "queryRef": "warehouse   main   fct_air_quality_latest.station_aq_index_category",
+              "nativeQueryRef": "station_aq_index_category"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "warehouse   main   fct_air_quality_latest"
+                    }
+                  },
+                  "Property": "measured_at"
+                }
+              },
+              "queryRef": "warehouse   main   fct_air_quality_latest.measured_at",
+              "nativeQueryRef": "measured_at"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Station Results'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#202124'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E4E2EA'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "66a1b81c6ca63e919a45",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "warehouse   main   dim_stations"
+              }
+            },
+            "Property": "station_name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "8575f6f2379bf5689d2b",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "warehouse   main   dim_stations"
+              }
+            },
+            "Property": "district"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "904fc96229e41527377e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "warehouse   main   fct_air_quality_latest"
+              }
+            },
+            "Property": "param_name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "fd9c474505871ed39cad",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "warehouse   main   fct_air_quality_latest"
+              }
+            },
+            "Property": "value"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "2a4b1ec3265f0ab5960c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_parameters"
+              }
+            },
+            "Property": "unit"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "65a70f0de42f95fd4815",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "warehouse   main   fct_air_quality_latest"
+              }
+            },
+            "Property": "station_aq_index_category"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "69c47de035de41764470",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "warehouse   main   fct_air_quality_latest"
+              }
+            },
+            "Property": "measured_at"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

@@ -14,3 +14,17 @@ models:
         tests:
           - unique
           - not_null
+
+  - name: fct_air_quality_history
+    description: >
+      Sensor readings accumulated across ingestion runs. GIOS's API returns a
+      rolling window per sensor and raw.measurements is replaced wholesale on
+      every run, so this incremental model is what actually preserves history
+      over time.
+    columns:
+      - name: sensor_id
+        tests:
+          - not_null
+      - name: measured_at
+        tests:
+          - not_null
