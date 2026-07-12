@@ -1,0 +1,91 @@
+table 'warehouse   main   fct_air_quality_latest'
+	lineageTag: 6d034acb-9497-474a-ac8b-e2e8d43bbf36
+
+	column station_id
+		dataType: int64
+		formatString: 0
+		lineageTag: c404ff3e-d9e8-4a6b-bc83-f785274aa665
+		summarizeBy: none
+		sourceColumn: station_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column sensor_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 06054e5f-4d85-47a4-9ffb-043c2d307dbc
+		summarizeBy: sum
+		sourceColumn: sensor_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column param_code
+		dataType: string
+		lineageTag: 16344dd1-36a6-487c-a2ff-d28ffe6efc10
+		summarizeBy: none
+		sourceColumn: param_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column param_name
+		dataType: string
+		lineageTag: 0e7813c6-ef67-4dc4-8409-9cdc0dd64d7d
+		summarizeBy: none
+		sourceColumn: param_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column value
+		dataType: double
+		lineageTag: db26ef56-78fe-4bfa-8c9e-924fb28ec767
+		summarizeBy: sum
+		sourceColumn: value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column measured_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e1b98a1e-34c9-40e4-bf3f-65ab83364b98
+		summarizeBy: none
+		sourceColumn: measured_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column station_aq_index_category
+		dataType: string
+		lineageTag: c6b4245a-248a-46fc-ba01-b81081168425
+		summarizeBy: none
+		sourceColumn: station_aq_index_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column station_aq_index_calculated_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8616d561-e1ce-4006-9796-8e626dd536b2
+		summarizeBy: none
+		sourceColumn: station_aq_index_calculated_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date = DATE(YEAR('warehouse   main   fct_air_quality_latest'[measured_at]), MONTH('warehouse   main   fct_air_quality_latest'[measured_at]), DAY('warehouse   main   fct_air_quality_latest'[measured_at]))
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: acb8ce76-1fe8-490b-8804-94e09d08a7a1
+
+	partition 'warehouse   main   fct_air_quality_latest' = m
+		mode: import
+		source =
+				let
+				    Source = DuckDB.Contents("C:\Users\kszmy\OneDrive\Dokumenty\Repo\warsaw-air-quality-bi\warehouse.duckdb", "localtoken", null, null, null, []),
+				    fct_air_quality_latest_main_warehouse = Source{[Item="fct_air_quality_latest",Schema="main",Catalog="warehouse"]}[Data]
+				in
+				    fct_air_quality_latest_main_warehouse
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

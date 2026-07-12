@@ -1,0 +1,46 @@
+table Calendar
+	lineageTag: 68174cab-a7ab-47a4-a100-6bd30d1a9cae
+	dataCategory: Time
+
+	column Date
+		isUnique
+		lineageTag: 19f91604-73ea-4861-8350-ccaf9db9fea6
+		isNameInferred
+		sourceColumn: [Date]
+
+	column Year = YEAR('Calendar'[Date])
+		dataType: int64
+		lineageTag: 7f942748-677c-4f1f-af55-f155f5ffc002
+		summarizeBy: none
+
+	column Quarter = QUARTER('Calendar'[Date])
+		dataType: int64
+		lineageTag: 25886a26-6cfb-4cb1-86a8-b9a5f7e3c1fa
+		summarizeBy: none
+
+	column 'Month Number' = MONTH('Calendar'[Date])
+		dataType: int64
+		lineageTag: 78f8d5a2-d8ad-45fb-9d19-619511e920ce
+		summarizeBy: none
+
+	column 'Month Name' = FORMAT('Calendar'[Date], "MMMM")
+		dataType: string
+		lineageTag: d44379da-98d4-4bab-9994-b1f10b11e20e
+
+	column Day = DAY('Calendar'[Date])
+		dataType: int64
+		lineageTag: 03fcb440-da3a-4693-b062-f5880b6f1849
+		summarizeBy: none
+
+	column 'Weekday Name' = FORMAT('Calendar'[Date], "dddd")
+		dataType: string
+		lineageTag: 657efdc9-3688-44de-b713-3579c57e3b92
+
+	column 'Is Weekend' = WEEKDAY('Calendar'[Date], 2) > 5
+		dataType: boolean
+		lineageTag: 304f2aab-560c-450a-a439-69f8d6637b71
+
+	partition Calendar = calculated
+		mode: import
+		source = CALENDAR(DATE(YEAR(MIN('warehouse   main   fct_air_quality_history'[measured_at])), 1, 1), DATE(YEAR(MAX('warehouse   main   fct_air_quality_history'[measured_at])), 12, 31))
+

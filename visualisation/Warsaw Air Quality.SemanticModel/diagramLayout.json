@@ -1,0 +1,113 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 12.800000190734863,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 2
+          },
+          "nodeIndex": "warehouse   main   dim_stations",
+          "nodeLineageTag": "d2e19bd5-7973-4057-af18-cc34bf12105f",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 255,
+            "y": 315
+          },
+          "nodeIndex": "warehouse   main   fct_air_quality_latest",
+          "nodeLineageTag": "6d034acb-9497-474a-ac8b-e2e8d43bbf36",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 568,
+            "y": 0
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "91bce6bb-6079-4897-be0c-d845a6248dc2",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 852,
+            "y": 50
+          },
+          "nodeIndex": "Calendar",
+          "nodeLineageTag": "68174cab-a7ab-47a4-a100-6bd30d1a9cae",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1136,
+            "y": 50
+          },
+          "nodeIndex": "dim_parameters",
+          "nodeLineageTag": "689752e4-aadd-44ed-85bb-1eac74ae2bfa",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1420,
+            "y": 229.5
+          },
+          "nodeIndex": "dim_aq_category",
+          "nodeLineageTag": "96f07e35-a8e1-4a14-8ae6-55d914bedbea",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1704,
+            "y": 169.5
+          },
+          "nodeIndex": "warehouse   main   fct_air_quality_history",
+          "nodeLineageTag": "f3b6d3a1-6e9d-4c5a-9a2e-1d7c8e5f2b40",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

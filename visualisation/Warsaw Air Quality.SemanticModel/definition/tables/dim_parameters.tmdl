@@ -1,0 +1,32 @@
+table dim_parameters
+	lineageTag: 689752e4-aadd-44ed-85bb-1eac74ae2bfa
+
+	column param_code
+		lineageTag: f36691aa-6971-4086-abff-c617c8ae84f9
+		isNameInferred
+		sourceColumn: [param_code]
+
+	column param_name
+		lineageTag: d7f6a6df-ac49-4a18-8e16-087d9667afd1
+		isNameInferred
+		sourceColumn: [param_name]
+
+	column unit
+		lineageTag: 56f521e9-973a-4d25-81ad-69faa3430125
+		isNameInferred
+		sourceColumn: [unit]
+
+	column eu_annual_limit
+		lineageTag: 8b21038a-392d-44cd-8fcf-0f45dd85b246
+		isNameInferred
+		sourceColumn: [eu_annual_limit]
+
+	column who_2021_aqg_annual
+		lineageTag: 885bf736-e2ec-45ee-ab54-eee8ec7031a6
+		isNameInferred
+		sourceColumn: [who_2021_aqg_annual]
+
+	partition dim_parameters = calculated
+		mode: import
+		source = DATATABLE("param_code", STRING, "param_name", STRING, "unit", STRING, "eu_annual_limit", DOUBLE, "who_2021_aqg_annual", DOUBLE, {{"PM10", "pył zawieszony PM10", "µg/m³", 40.0, 15.0}, {"PM2.5", "pył zawieszony PM2.5", "µg/m³", 25.0, 5.0}, {"NO2", "dwutlenek azotu", "µg/m³", 40.0, 10.0}})
+

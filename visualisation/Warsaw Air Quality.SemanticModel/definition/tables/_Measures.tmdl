@@ -1,0 +1,101 @@
+table _Measures
+	lineageTag: 91bce6bb-6079-4897-be0c-d845a6248dc2
+
+	measure 'Total Stations' = DISTINCTCOUNT('warehouse   main   dim_stations'[station_id])
+		formatString: #,0
+		displayFolder: KPIs
+		lineageTag: 4140e3ef-eb5e-46c5-8345-ffee5c81115e
+
+	measure 'Monitored Parameters' = DISTINCTCOUNT('warehouse   main   fct_air_quality_latest'[param_code])
+		formatString: #,0
+		displayFolder: KPIs
+		lineageTag: 9621e904-b232-4d38-9ddb-20b709d270c6
+
+	measure 'Avg Reading (Selected Parameter)' = AVERAGE('warehouse   main   fct_air_quality_history'[value])
+		formatString: #,0.0
+		displayFolder: KPIs
+		lineageTag: c2d3dafc-42e3-43ae-8645-e7b0ce68673c
+
+	measure 'Max Reading (Selected Parameter)' = MAX('warehouse   main   fct_air_quality_latest'[value])
+		formatString: #,0.0
+		displayFolder: KPIs
+		lineageTag: 60cc75ca-d2dd-45fa-86fc-2ce0b1781711
+
+	measure 'Stations - Good Air Quality %' =
+			VAR GoodStations =
+					CALCULATE(
+						DISTINCTCOUNT('warehouse   main   fct_air_quality_latest'[station_id]),
+						'warehouse   main   fct_air_quality_latest'[station_aq_index_category] IN { "Bardzo dobry", "Dobry" }
+					)
+			VAR StationsWithIndex =
+					CALCULATE(
+						DISTINCTCOUNT('warehouse   main   fct_air_quality_latest'[station_id]),
+						NOT ISBLANK('warehouse   main   fct_air_quality_latest'[station_aq_index_category])
+					)
+			RETURN
+					DIVIDE(GoodStations, StationsWithIndex)
+		formatString: 0%
+		displayFolder: KPIs
+		lineageTag: 28623c20-8864-492e-8149-b4ab36d144eb
+
+	measure 'Stations - Poor Air Quality %' =
+			VAR PoorStations =
+					CALCULATE(
+						DISTINCTCOUNT('warehouse   main   fct_air_quality_latest'[station_id]),
+						'warehouse   main   fct_air_quality_latest'[station_aq_index_category] IN { "Zły", "Bardzo zły" }
+					)
+			VAR StationsWithIndex =
+					CALCULATE(
+						DISTINCTCOUNT('warehouse   main   fct_air_quality_latest'[station_id]),
+						NOT ISBLANK('warehouse   main   fct_air_quality_latest'[station_aq_index_category])
+					)
+			RETURN
+					DIVIDE(PoorStations, StationsWithIndex)
+		formatString: 0%
+		displayFolder: KPIs
+		lineageTag: 60e5ec6a-6692-4bf8-89b3-7d0aefaa2135
+
+	measure 'Last Data Refresh' = MAX('warehouse   main   fct_air_quality_latest'[measured_at])
+		formatString: General Date
+		displayFolder: KPIs
+		lineageTag: a2daf7f5-e960-4900-9b63-918a5ea0dc06
+
+	measure 'Readings Count' = COUNTROWS('warehouse   main   fct_air_quality_latest')
+		formatString: #,0
+		displayFolder: KPIs
+		lineageTag: 49dcc01f-6d79-41a8-996b-5777bcc58fed
+
+	measure 'Stations Reporting' = DISTINCTCOUNT('warehouse   main   fct_air_quality_latest'[station_id])
+		formatString: #,0
+		displayFolder: KPIs
+		lineageTag: 1c3dd231-d871-4dc5-b688-bdd507ca3fd4
+
+	measure 'Data Completeness %' = DIVIDE([Stations Reporting], [Total Stations])
+		formatString: 0%
+		displayFolder: KPIs
+		lineageTag: 423cab6f-f280-42cb-a34a-2701ed4e9e98
+
+	measure 'Value vs EU Limit %' =
+			VAR SelectedParam = SELECTEDVALUE('warehouse   main   fct_air_quality_latest'[param_code])
+			VAR EULimit = LOOKUPVALUE('dim_parameters'[eu_annual_limit], 'dim_parameters'[param_code], SelectedParam)
+			RETURN DIVIDE([Avg Reading (Selected Parameter)], EULimit)
+		formatString: 0%
+		displayFolder: KPIs
+		lineageTag: 407fc91e-173e-40d3-b2db-57a29f4ba932
+
+	measure 'Reading Trend (7-day Avg)' = AVERAGEX(DATESINPERIOD('Calendar'[Date], MAX('Calendar'[Date]), -7, DAY), CALCULATE([Avg Reading (Selected Parameter)]))
+		formatString: #,0.0
+		displayFolder: KPIs
+		lineageTag: 68fb0688-43f7-49d2-ace3-7bd308e73125
+
+	column Column1
+		lineageTag: a93f9b12-f365-4f33-930a-30f0b850b520
+		isNameInferred
+		sourceColumn: [Column1]
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW("Column1", BLANK())
+
+	annotation PBI_Id = 654cb4f1e5a04b6e9f96f5d9c2a1e8b3
+

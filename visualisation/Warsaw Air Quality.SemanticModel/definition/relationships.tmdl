@@ -1,0 +1,28 @@
+relationship AutoDetected_a4d92786-4330-449b-8eef-5bc60ae35150
+	fromColumn: 'warehouse   main   fct_air_quality_latest'.station_id
+	toColumn: 'warehouse   main   dim_stations'.station_id
+
+relationship 'warehouse   main   fct_air_quality_latest_Date_Calendar_Date'
+	fromColumn: 'warehouse   main   fct_air_quality_latest'.Date
+	toColumn: Calendar.Date
+
+relationship 'warehouse   main   fct_air_quality_latest_param_code_dim_parameters_param_code'
+	fromColumn: 'warehouse   main   fct_air_quality_latest'.param_code
+	toColumn: dim_parameters.param_code
+
+relationship 'warehouse   main   fct_air_quality_latest_station_aq_index_category_dim_aq_category_category'
+	fromColumn: 'warehouse   main   fct_air_quality_latest'.station_aq_index_category
+	toColumn: dim_aq_category.category
+
+relationship 'warehouse   main   fct_air_quality_history_station_id_dim_stations_station_id'
+	fromColumn: 'warehouse   main   fct_air_quality_history'.station_id
+	toColumn: 'warehouse   main   dim_stations'.station_id
+
+relationship 'warehouse   main   fct_air_quality_history_Date_Calendar_Date'
+	fromColumn: 'warehouse   main   fct_air_quality_history'.Date
+	toColumn: Calendar.Date
+
+relationship 'warehouse   main   fct_air_quality_history_param_code_dim_parameters_param_code'
+	fromColumn: 'warehouse   main   fct_air_quality_history'.param_code
+	toColumn: dim_parameters.param_code
+

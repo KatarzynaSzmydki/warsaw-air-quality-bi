@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Warsaw Air Quality"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "be7672e2-12a6-4620-9836-8db8aa6147b0"
+  }
+}

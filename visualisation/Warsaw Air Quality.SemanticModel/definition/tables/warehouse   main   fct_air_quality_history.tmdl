@@ -1,0 +1,74 @@
+table 'warehouse   main   fct_air_quality_history'
+	lineageTag: f3b6d3a1-6e9d-4c5a-9a2e-1d7c8e5f2b40
+
+	column station_id
+		dataType: int64
+		formatString: 0
+		lineageTag: a1e2c3d4-5f6a-4b7c-8d9e-0f1a2b3c4d5e
+		summarizeBy: none
+		sourceColumn: station_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column sensor_id
+		dataType: int64
+		formatString: 0
+		lineageTag: b2f3d4e5-6a7b-4c8d-9e0f-1a2b3c4d5e6f
+		summarizeBy: sum
+		sourceColumn: sensor_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column param_code
+		dataType: string
+		lineageTag: c3a4e5f6-7b8c-4d9e-0f1a-2b3c4d5e6f70
+		summarizeBy: none
+		sourceColumn: param_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column param_name
+		dataType: string
+		lineageTag: d4b5f6a7-8c9d-4e0f-1a2b-3c4d5e6f7081
+		summarizeBy: none
+		sourceColumn: param_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column value
+		dataType: double
+		lineageTag: e5c6a7b8-9d0e-4f1a-2b3c-4d5e6f708192
+		summarizeBy: sum
+		sourceColumn: value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column measured_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f6d7b8c9-0e1f-4a2b-3c4d-5e6f708192a3
+		summarizeBy: none
+		sourceColumn: measured_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date = DATE(YEAR('warehouse   main   fct_air_quality_history'[measured_at]), MONTH('warehouse   main   fct_air_quality_history'[measured_at]), DAY('warehouse   main   fct_air_quality_history'[measured_at]))
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: a7e8c9d0-1f2a-4b3c-4d5e-6f708192a3b4
+
+	partition 'warehouse   main   fct_air_quality_history' = m
+		mode: import
+		source =
+				let
+				    Source = DuckDB.Contents("C:\Users\kszmy\OneDrive\Dokumenty\Repo\warsaw-air-quality-bi\warehouse.duckdb", "localtoken", null, null, null, []),
+				    fct_air_quality_history_main_warehouse = Source{[Item="fct_air_quality_history",Schema="main",Catalog="warehouse"]}[Data]
+				in
+				    fct_air_quality_history_main_warehouse
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
